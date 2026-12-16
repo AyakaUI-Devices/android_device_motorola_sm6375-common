@@ -1,0 +1,14 @@
+type paneldc, domain;
+type paneldc_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(paneldc)
+
+# Panel DC control through IDisplayPanel
+binder_use(paneldc)
+binder_call(paneldc, hal_display_panel_default)
+binder_call(hal_display_panel_default, paneldc)
+allow paneldc hal_display_panel_service:service_manager find;
+
+# paneldc checks panelDC after setDcMode
+allow paneldc sysfs_graphics:dir search;
+allow paneldc vendor_sysfs_graphics:dir search;
+allow paneldc vendor_sysfs_graphics:file r_file_perms;
